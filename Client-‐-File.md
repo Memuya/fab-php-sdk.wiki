@@ -23,7 +23,7 @@ For our examples below, we'll assume this is the contents of the `/path/to/card.
 ]
 ```
 
-## Register `Config` Classes
+# Register `Config` Classes
 Firstly, you'll need a `Config` class for each type of config that is currently allowed. `Config` classes act as way to transfer data is an organised and type-hinted manner to the `Client`. You'll need one for both `MultiCard` and `SingleCard` config.
 
 Here's an example `Config` class that we'll register to `MultiCard`.
@@ -120,7 +120,7 @@ $card = $client->getCard('second');
 echo $card['name']; // second
 ```
 
-## Lower Level Control
+# Lower Level Control
 If you want to do your own filtering without conforming with the `Client` interface, you can use `FileClient::filterList()` directly with any `Config` you wish.
 
 ```php
