@@ -53,3 +53,11 @@ $cards = $client->getCards([
     'power' => '3',
 ]);
 ```
+
+To add custom filters, please see the [Client - File](https://github.com/Memuya/fabdb-php-sdk/wiki/Client-%E2%80%90-File) wiki page.
+
+You can access the `FileClient` object via the getter:
+```php
+/** @var \Memuya\Fab\Clients\File\FileClient $fileClient */
+$fileClient = $client->getFileClient();
+```
