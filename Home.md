@@ -1,1 +1,16 @@
-Welcome to the fabdb-php-sdk wiki!
+# Flesh and Blood Card Library
+A library to query and filter a list of cards and communicate with external APIs.
+
+# Supported Clients
+## FabDB
+Communicates with the [https://fabdb.net](https://fabdb.net) API.
+> ⚠️ Notice -> [https://fabdb.net](https://fabdb.net) is [shutting down](https://rathetimes.com/articles/fab-db-shutting-down). This client is no longer usable and will be removed.
+
+## The FAB Cube
+A [Git repo](https://github.com/the-fab-cube/flesh-and-blood-cards) that maintains an up-to-date list of Flesh and Blood cards.
+
+An excerpt from their [Git repo](https://github.com/the-fab-cube/flesh-and-blood-cards):
+> This repo is intended as a comprehensive, open-source resource for representing all cards and sets from the Flesh and Blood TCG as JSON and CSV files.
+
+## File
+Can read and filter items from a provided JSON file. This client is used to power any other "file" based client in this repo (which at this time is only The FAB Cube).
