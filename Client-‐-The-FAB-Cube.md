@@ -13,7 +13,7 @@ use Memuya\Fab\Clients\TheFabCube\TheFabCubeClient;
 $client = new TheFabCubeClient('/path/to/card.json');
 ```
 
-## Single Card
+# Single Card
 To retrieve a single card by name, you can use the `getCard()` method.
 ```php
 /** @var \Memuya\Fab\Clients\TheFabCube\Entities\Card $card */
@@ -24,14 +24,14 @@ $card = $client->getCard('Luminaris');
 $card = $client->getCard('1', 'cost');
 ```
 
-## Card List
+# Card List
 To retrieve a list of cards, you can use the `getCards()` method. When you pass no filters to this method it will return all cards stored in the JSON file.
 ```php
 /** @var array<\Memuya\Fab\Clients\TheFabCube\Entities\Card> $cards */
 $cards = $client->getCards();
 ```
 
-## Filtering
+# Filtering
 Filters are used to tell the client how we want to filter down the list of cards. Out of the box, a bunch of filters have already been created and registered for you by default.
 | Filter    | Type | Description |
 | -------- | ------- | ------- |
