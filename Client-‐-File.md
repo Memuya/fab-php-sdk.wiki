@@ -101,10 +101,10 @@ $client = new FileClient(
 );
 
 // FileClient::getCards() will now use CardsConfig to see what it can query.
-$client->registerConfig(ConfigType::MultiCard, \Some\Namespace\CardsConfig::class);
+$client->registerConfig(\Memuya\Fab\Clients\File\ConfigType::MultiCard, \Some\Namespace\CardsConfig::class);
 
 // FileClient::getCard() will now use CardConfig to see what it can query.
-$client->registerConfig(ConfigType::SingleCard, \Some\Namespace\CardConfig::class);
+$client->registerConfig(\Memuya\Fab\Clients\File\ConfigType::SingleCard, \Some\Namespace\CardConfig::class);
 ```
 
 That's it! You can now filter your JSON file by name.
