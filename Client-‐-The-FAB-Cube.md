@@ -49,7 +49,7 @@ Filters are used to tell the client how we want to filter down the list of cards
 // - Have an attack power of 3.
 $cards = $client->getCards([
     'cost' => '2',
-    'pitch' => '3',
+    'pitch' => Pitch::Three,
     'power' => '3',
 ]);
 ```
