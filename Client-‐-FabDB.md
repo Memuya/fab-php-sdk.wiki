@@ -10,7 +10,7 @@ use Memuya\Fab\Clients\FabDbClient;
 
 $client = new FabDbClient();
 ```
-## Formatter
+# Formatter
 You can change the response format by passing a `Formatter` to the client. By default, `JsonFormatter` is used. This is used to also populate the `Accept` request header.
 
 **Please note** that the API does not seem to honor anything but JSON in the `Accept` header. This means only `JsonFormatter` should be used.
@@ -31,7 +31,7 @@ $client = new FabDbClient(new JsonFormatter);
 $client->setFormatter(new JsonFormatter);
 ```
 
-## List of Cards
+# List of Cards
 Returns a paginated list of cards. See below example for all filtering options. All filtering options are **optional**. If a filter is not valid, an `InvalidCardConfigException` exception in thrown.
 
 For a full list of options please see the API [documentation](https://fabdb.net/resources/api).
@@ -58,14 +58,14 @@ try {
     // Handle exception...
 }
 ```
-## Return a Card
+# Return a Card
 Search for a card using its identifier.
 
 ```php
 $client->getCard('ARC000');
 ```
 
-## Decks
+# Decks
 Return information on a given deck.
 
 ```php
