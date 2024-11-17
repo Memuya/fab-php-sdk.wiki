@@ -37,7 +37,7 @@ Filters are used to tell the client how we want to filter down the list of cards
 | -------- | ------- | ------- |
 | CostFilter  | string | Checks for exact match on the `cost` field.    |
 | NameFilter | string | Checks for a wild card match on the `name` field.     |
-| PitchFilter    | string | Checks for exact match on the `pitch` field.    |
+| PitchFilter    | `\Memuya\Fab\Enums\Pitch` | Checks for exact match on the `pitch` field.    |
 | PowerFilter  | string | Checks for exact match on the `power` field.    |
 | SetNumberFilter | string | Checks for exact match on the `printings.set_id` field.     |
 | TypeFilter    | array\<string> | Checks for the inclusion of a type on the `types` field.    |
