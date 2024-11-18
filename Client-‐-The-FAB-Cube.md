@@ -33,14 +33,47 @@ $cards = $client->getCards();
 
 # Filtering
 Filters are used to tell the client how we want to filter down the list of cards. Out of the box, a bunch of filters have already been created and registered for you by default.
-| Filter    | Type | Description |
-| -------- | ------- | ------- |
-| CostFilter  | string | Checks for exact match on the `cost` field.    |
-| NameFilter | string | Checks for a wild card match on the `name` field.     |
-| PitchFilter    | `\Memuya\Fab\Enums\Pitch` | Checks for exact match on the `pitch` field.    |
-| PowerFilter  | string | Checks for exact match on the `power` field.    |
-| SetNumberFilter | string | Checks for exact match on the `printings.set_id` field.     |
-| TypeFilter    | array\<string> | Checks for the inclusion of a type on the `types` field.    |
+
+All filters are under the `\Memuya\Fab\Clients\TheFabCube\Filters\` namespace and correspond to a `#[Parameter]` field in `\Memuya\Fab\Clients\TheFabCube\Endpoints\Cards\CardsConfig`.
+
+| Filter                                   |
+|------------------------------------------|
+| AbilitiesAndEffectsFilter                |
+| AbilitiesAndEffectsKeywordsFilter        |
+| ArcaneFilter                             |
+| BlitzBannedFilter                        |
+| BlitzLegalFilter                         |
+| BlitzLivingLegendFilter                  |
+| BlitzSuspendedFilter                     |
+| CardKeywordsFilter                       |
+| CcBannedFilter                           |
+| CcLegalFilter                            |
+| CcLivingLegendFilter                     |
+| CcSuspendedFilter                        |
+| CommonerBannedFilter                     |
+| CommonerLegalFilter                      |
+| CommonerSuspendedFilter                  |
+| CostFilter                               |
+| DefenceFilter                            |
+| FunctionalTextFilter                     |
+| FunctionalTextPlainFilter                |
+| GrantedKeywordsFilter                    |
+| HealthFilter                             |
+| IntelligenceFilter                       |
+| InteractsWithKeywordsFilter              |
+| LlBannedFilter                           |
+| LlLegal                                  |
+| LlRestrictedFilter                       |
+| NameFilter                               |
+| PitchFilter                              |
+| PlayedHorizontallyFilter                 |
+| PowerFilter                              |
+| RemovedKeywordsFilter                    |
+| SetNumberFilter                          |
+| TypeFilter                               |
+| TypeTextFilter                           |
+| UniqueIdFilter                           |
+| UpfBannedFilter                          |
 
 ```php
 // Get all cards that:
