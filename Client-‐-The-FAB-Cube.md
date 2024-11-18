@@ -34,7 +34,10 @@ $cards = $client->getCards();
 # Filtering
 Filters are used to tell the client how we want to filter down the list of cards. Out of the box, a bunch of filters have already been created and registered for you by default.
 
-All filters are under the `\Memuya\Fab\Clients\TheFabCube\Filters\` namespace and correspond to a `#[Parameter]` field in `\Memuya\Fab\Clients\TheFabCube\Endpoints\Cards\CardsConfig`.
+All filters are under the `\Memuya\Fab\Clients\TheFabCube\Filters\` namespace and correspond to a property marked as `#[Parameter]` in `\Memuya\Fab\Clients\TheFabCube\Endpoints\Cards\CardsConfig`.
+
+<details>
+<summary>Filters List</summary>
 
 | Filter                                   |
 |------------------------------------------|
@@ -74,6 +77,7 @@ All filters are under the `\Memuya\Fab\Clients\TheFabCube\Filters\` namespace an
 | TypeTextFilter                           |
 | UniqueIdFilter                           |
 | UpfBannedFilter                          |
+</details>
 
 ```php
 // Get all cards that:
