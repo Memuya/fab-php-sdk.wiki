@@ -1,5 +1,5 @@
 # FabDB Client
-THIS CLIENT NO LONGER WORKS, IS DEPRECATED AND WILL BE REMOVED.
+__THIS CLIENT NO LONGER WORKS AND HAS BEEN REMOVED.__
 
 >⚠️ Notice -> https://fabdb.net/ is [shutting down](https://rathetimes.com/articles/fab-db-shutting-down). This client is no longer usable and will be removed.
 
