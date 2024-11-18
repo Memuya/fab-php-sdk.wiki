@@ -18,10 +18,6 @@ To retrieve a single card by name, you can use the `getCard()` method.
 ```php
 /** @var \Memuya\Fab\Clients\TheFabCube\Entities\Card $card */
 $card = $client->getCard('Luminaris');
-
-// Optionally, you may specify a key to search as the second argument. By default, it will use the 'name' key.
-// For example, for whatever reason, you can filter the list by `cost = 1` and return the first result.
-$card = $client->getCard('1', 'cost');
 ```
 
 # Card List
