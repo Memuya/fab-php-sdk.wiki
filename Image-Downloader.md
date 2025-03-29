@@ -14,8 +14,8 @@ use Memuya\Fab\Enums\Set;
 
 $downloader = new ImageDownloader(
     client: new TheFabCubeClient('/path/to/card.json'),
-    uploadDirectory: '/path/to/uploads',
     extractor: new TheFabCubeClientExtractor,
+    uploadDirectory: '/path/to/uploads',
 );
 ```
 
