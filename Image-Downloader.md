@@ -57,7 +57,7 @@ To download all images from the given `Client`, use the `downloadAll()` method.
 $downloader->downloadAll();
 ```
 
-## For a given set
+## Download for a given set
 To download images for a particular set (WTR, ARC, etc), use the `forSet()` method.
 
 ```php
@@ -66,7 +66,7 @@ use Memuya\Fab\Enums\Set;
 $downloader->forSet(Set::WelcomeToRathe);
 ```
 
-## Filters
+## Download based on filters
 You can also filter the list of cards you would like to download using the same filter list that you would use on the given `Client` via the `filterBy()` method.
 
 In this example, we only want to download cards that cost 2 and are from the WTR set.
