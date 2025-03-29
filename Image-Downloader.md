@@ -48,6 +48,7 @@ class TheFabCubeClientExtractor implements ImageUrlExtractor
     }
 }
 ```
+If you're using your own `Client`, you can create a extractor for it by creating a class that implements the `\Memuya\Fab\Downloader\Extractors\ImageUrlExtractor` interface.
 
 # Usage
 ## Download all images
