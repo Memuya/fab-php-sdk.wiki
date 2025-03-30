@@ -1,12 +1,12 @@
 # Flesh and Blood Card Library
 A library to query and filter a list of cards and communicate with external APIs.
 
-# Supported Clients
+# Supported Adapters
 
-| Client          | Description                                                      | Namespace                                     |
+| Adapter          | Description                                                      | Namespace                                     |
 |------------------|------------------------------------------------------------------|-----------------------------------------------|
-| **The FAB Cube** | Reads and filters from the list of cards provided by The FAB Cube. | `\Memuya\Fab\Clients\TheFabCube\TheFabCubeClient` |
-| **File**         | Reads and filters items from a provided JSON file.              | `\Memuya\Fab\Clients\File\FileClient`         |
+| **The FAB Cube** | Reads and filters from the list of cards provided by The FAB Cube. | `\Memuya\Fab\Adapter\TheFabCube\TheFabCubeClient` |
+| **File**         | Reads and filters items from a provided JSON file.              | `\Memuya\Fab\Adapter\File\FileClient`         |
 
 ## The FAB Cube
 A [Git repo](https://github.com/the-fab-cube/flesh-and-blood-cards) that maintains an up-to-date list of Flesh and Blood cards.
@@ -17,6 +17,6 @@ An excerpt from their [Git repo](https://github.com/the-fab-cube/flesh-and-blood
 See [wiki page](https://github.com/Memuya/fabdb-php-sdk/wiki/Client-%E2%80%90-The-FAB-Cube) for more information.
 
 ## File
-Can read and filter items from a provided JSON file. This client is used to power any other "file" based client in this repo (which at this time is only The FAB Cube).
+Can read and filter items from a provided JSON file. This adapter is used to power any other "file" based adapter in this repo (which at this time is only The FAB Cube).
 
 See [wiki page](https://github.com/Memuya/fabdb-php-sdk/wiki/Client-%E2%80%90-File) for more information.
