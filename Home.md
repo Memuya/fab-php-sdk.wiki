@@ -8,12 +8,6 @@ A library to query and filter a list of cards and communicate with external APIs
 | **The FAB Cube** | Reads and filters from the list of cards provided by The FAB Cube. | `\Memuya\Fab\Clients\TheFabCube\TheFabCubeClient` |
 | **File**         | Reads and filters items from a provided JSON file.              | `\Memuya\Fab\Clients\File\FileClient`         |
 
-## FabDB 
-Communicates with the [https://fabdb.net](https://fabdb.net) API.
-> ⚠️ Notice -> [https://fabdb.net](https://fabdb.net) is [shutting down](https://rathetimes.com/articles/fab-db-shutting-down). This client is no longer usable and will be removed.
-
-See [wiki page](https://github.com/Memuya/fabdb-php-sdk/wiki/Client-%E2%80%90-FabDB) for more information.
-
 ## The FAB Cube
 A [Git repo](https://github.com/the-fab-cube/flesh-and-blood-cards) that maintains an up-to-date list of Flesh and Blood cards.
 
