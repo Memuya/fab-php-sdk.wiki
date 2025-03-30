@@ -5,7 +5,6 @@ A library to query and filter a list of cards and communicate with external APIs
 
 | Client          | Description                                                      | Namespace                                     |
 |------------------|------------------------------------------------------------------|-----------------------------------------------|
-| **~FabDB~**        | ~Communicates with the [FabDB](https://fabdb.net) API.~           | ~`\Memuya\Fab\Clients\FabDb\FabDbClient`~       |
 | **The FAB Cube** | Reads and filters from the list of cards provided by The FAB Cube. | `\Memuya\Fab\Clients\TheFabCube\TheFabCubeClient` |
 | **File**         | Reads and filters items from a provided JSON file.              | `\Memuya\Fab\Clients\File\FileClient`         |
 
