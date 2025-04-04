@@ -24,9 +24,9 @@ For our examples below, we'll assume this is the contents of the `/path/to/card.
 ```
 
 # Register `SearchCriteria` Classes
-Firstly, you'll need a `SearchCriteria` class for each type of search criteria that is currently allowed. `SearchCriteria` classes act as way to transfer data in an organized and type-hinted manner to the `Adapter`. You'll need one for both `MultiCard` and `SingleCard` criteria.
+Firstly, you'll need a `SearchCriteria` class to determine what properties will be used to filter the list of cards. `SearchCriteria` classes act as way to transfer data in an organized and type-hinted manner to the `Adapter`. You'll need one to start querying the JSON file.
 
-Here's an example `SearchCriteria` class that we'll register to `MultiCard`.
+Here's an example `SearchCriteria` class that we'll use to determine that we want to be able to search/filter on the `name` and `cost` properties in the JSON file.
 ```php
 namespace Some\Namespace;
 
@@ -42,21 +42,6 @@ class CardsSearchCriteria extends SearchCriteria
 }
 ```
 
-Here's an example `Adapter` class that we'll register to `SingleCard`.
-```php
-namespace Some\Namespace;
-
-use Memuya\Fab\Adapters\SearchCriteria;
-
-class CardSearchCriteria extends SearchCriteria
-{
-    #[Parameter]
-    public string $name;
-
-    #[Parameter]
-    public string $cost;
-}
-```
 We'll then need a filter for each parameter we want to be able to filter by. For simplicity, we'll make it so you can only filter by name.
 ```php
 namespace Some\Namespace;
@@ -85,7 +70,7 @@ class NameFilter implements Filterable
 }
 ```
 
-Now we can register both the `Config` classes and the filter to the `FileAdapter`.
+Now we can register the filter to the `FileAdapter`.
 ```php
 // Append to the already registered filters.
 $adapter->registerFilters([
@@ -99,18 +84,6 @@ $adapter = new FileAdapter(
         new \Some\Namespace\NameFilter(),
     ],
 );
-
-// FileAdapter::getCards() will now use CardsSearchCriteria to see what it can query.
-$adapter->registerConfig(
-    type: \Memuya\Fab\Adapters\File\SearchCriteriaType::MultiCard,
-    config: \Some\Namespace\CardsSearchCriteria::class,
-);
-
-// FileAdapter::getCard() will now use CardSearchCriteria to see what it can query.
-$adapter->registerConfig(
-    type: \Memuya\Fab\Adapter\File\SearchCriteriaType::SingleCard,
-    config: \Some\Namespace\CardSearchCriteria::class,
-);
 ```
 
 That's it! You can now filter your JSON file by name.
@@ -120,10 +93,6 @@ $cards = $adapter->getCards([
 ]);
 
 echo $cards[0]['name']; // first
-
-$card = $adapter->getCard('second');
-
-echo $card['name']; // second
 ```
 
 # Lower Level Control
