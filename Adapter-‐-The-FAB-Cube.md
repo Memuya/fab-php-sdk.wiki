@@ -82,7 +82,7 @@ All filters are under the `\Memuya\Fab\Adapters\TheFabCube\Filters\` namespace a
 // - Have an attack power of 3.
 $cards = $adapter->getCards([
     'cost' => '2',
-    'pitch' => Pitch::Three,
+    'pitch' => new \Memuya\Fab\Utilities\CompareWithOperator(Pitch::Three),
     'power' => '3',
 ]);
 ```
