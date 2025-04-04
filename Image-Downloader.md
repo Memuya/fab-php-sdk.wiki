@@ -1,5 +1,3 @@
-> **Important Note:** This is still a work in progress and not yet merged into master.
-
 This package comes with a tool that allows you to download the image URL of any card of your choice via one of the `Adapter`'s also in this package.
 
 
