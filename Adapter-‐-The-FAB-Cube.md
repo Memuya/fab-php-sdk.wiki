@@ -6,7 +6,7 @@ Here's the link to the raw JSON for English printed cards.
 https://raw.githubusercontent.com/the-fab-cube/flesh-and-blood-cards/refs/heads/develop/json/english/card.json
 ```
 
-To get start, firstly you will need to create a new adapter and point it to the JSON file.
+To get started, firstly you will need to create a new adapter and point it to the JSON file.
 ```php
 use Memuya\Fab\Adapters\TheFabCube\TheFabCubeAdapter;
 
