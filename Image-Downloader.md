@@ -49,32 +49,28 @@ class TheFabCubeExtractor implements ImageUrlExtractor
 If you're using your own `Adapter`, you can create a extractor for it by creating a class that implements the `\Memuya\Fab\Downloader\Extractors\ImageUrlExtractor` interface.
 
 # Usage
-## Download all images
-To download all images from the given `Adapter`, use the `downloadAll()` method.
-
-```php
-$downloader->downloadAll();
-```
-
-## Download for a given set
-To download images for a particular set (WTR, ARC, etc), use the `forSet()` method.
-
-```php
-use Memuya\Fab\Enums\Set;
-
-$downloader->forSet(Set::WelcomeToRathe);
-```
-
 ## Download based on filters
-You can also filter the list of cards you would like to download using the same filter list that you would use on the given `Adapter` via the `filterBy()` method.
+You can also filter the list of cards you would like to download using the same `SearchCriteria` that you would use on the given `Adapter` via the `filterBy()` method.
 
-In this example, we only want to download cards that cost 2 and are from the WTR set.
+In this example, we only want to download cards that cost `2` and are from the `WTR` set.
 
 ```php
 use Memuya\Fab\Enums\Set;
+use Memuya\Fab\Adapters\TheFabCube\SearchCriteria\Cards\CardsSearchCriteria;
 
-$downloader->filterBy([
-    'set' => Set::WelcomeToRathe,
-    'cost' => 2,
+$downloader->filterBy(
+    new CardsSearchCriteria([
+        'set' => Set::WelcomeToRathe,
+        'cost' => 2,
+    ])
 );
+```
+
+If you want to download all images, simply provide no arguments to your `SearchCriteria`.
+
+```php
+use Memuya\Fab\Enums\Set;
+use Memuya\Fab\Adapters\TheFabCube\SearchCriteria\Cards\CardsSearchCriteria;
+
+$downloader->filterBy(new CardsSearchCriteria());
 ```
