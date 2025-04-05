@@ -13,18 +13,11 @@ use Memuya\Fab\Adapters\TheFabCube\TheFabCubeAdapter;
 $adapter = new TheFabCubeAdapter('/path/to/card.json');
 ```
 
-# Single Card
-To retrieve a single card by name, you can use the `getCard()` method.
-```php
-/** @var \Memuya\Fab\Adapters\TheFabCube\Entities\Card $card */
-$card = $adapter->getCard('Luminaris');
-```
-
 # Card List
-To retrieve a list of cards, you can use the `getCards()` method. When you pass no filters to this method it will return all cards stored in the JSON file.
+To retrieve a list of cards, you can use the `getCards()` method. This library provides a `SearchCriteria` ready to go if you don't wish to create your own. If you pass no filters to `CardsSearchCriteria`, it will return all cards stored in the JSON file (i.e. no filters applied).
 ```php
 /** @var array<\Memuya\Fab\Adapters\TheFabCube\Entities\Card> $cards */
-$cards = $adapter->getCards();
+$cards = $adapter->getCards(new CardsSearchCriteria());
 ```
 
 # Filtering
@@ -35,56 +28,61 @@ All filters are under the `\Memuya\Fab\Adapters\TheFabCube\Filters\` namespace a
 <details>
 <summary>Filters List</summary>
 
-| Filter                                   |
-|------------------------------------------|
-| AbilitiesAndEffectsFilter                |
-| AbilitiesAndEffectsKeywordsFilter        |
-| ArcaneFilter                             |
-| BlitzBannedFilter                        |
-| BlitzLegalFilter                         |
-| BlitzLivingLegendFilter                  |
-| BlitzSuspendedFilter                     |
-| CardKeywordsFilter                       |
-| CcBannedFilter                           |
-| CcLegalFilter                            |
-| CcLivingLegendFilter                     |
-| CcSuspendedFilter                        |
-| CommonerBannedFilter                     |
-| CommonerLegalFilter                      |
-| CommonerSuspendedFilter                  |
-| CostFilter                               |
-| DefenceFilter                            |
-| FunctionalTextFilter                     |
-| FunctionalTextPlainFilter                |
-| GrantedKeywordsFilter                    |
-| HealthFilter                             |
-| IntelligenceFilter                       |
-| InteractsWithKeywordsFilter              |
-| LlBannedFilter                           |
-| LlLegal                                  |
-| LlRestrictedFilter                       |
-| NameFilter                               |
-| PitchFilter                              |
-| PlayedHorizontallyFilter                 |
-| PowerFilter                              |
-| RemovedKeywordsFilter                    |
-| SetNumberFilter                          |
-| TypeFilter                               |
-| TypeTextFilter                           |
-| UniqueIdFilter                           |
-| UpfBannedFilter                          |
+| Filter                                   | Type |
+|------------------------------------------|------|
+| AbilitiesAndEffectsFilter                | `array<string>` |
+| AbilitiesAndEffectsKeywordsFilter        | `array<string>` |
+| ArcaneFilter                             | `string` |
+| BlitzBannedFilter                        | `bool` |
+| BlitzLegalFilter                         | `bool` |
+| BlitzLivingLegendFilter                  | `bool` |
+| BlitzSuspendedFilter                     | `bool` |
+| CardKeywordsFilter                       | `array<string>` |
+| CcBannedFilter                           | `bool` |
+| CcLegalFilter                            | `bool` |
+| CcLivingLegendFilter                     | `bool` |
+| CcSuspendedFilter                        | `bool` |
+| CommonerBannedFilter                     | `bool` |
+| CommonerLegalFilter                      | `bool` |
+| CommonerSuspendedFilter                  | `bool` |
+| CostFilter                               | `string` |
+| DefenceFilter                            | `string` |
+| FunctionalTextFilter                     | `string` |
+| FunctionalTextPlainFilter                | `string` |
+| GrantedKeywordsFilter                    | `string` |
+| HealthFilter                             | `string` |
+| IntelligenceFilter                       | `string` |
+| InteractsWithKeywordsFilter              | `array<string>` |
+| LlBannedFilter                           | `bool` |
+| LlLegal                                  | `bool` |
+| LlRestrictedFilter                       | `bool` |
+| NameFilter                               | `string` |
+| PitchFilter                              | `\Memuya\Fab\Utilities\CompareWithOperator<Pitch>` |
+| PlayedHorizontallyFilter                 | `bool` |
+| PowerFilter                              | `string` |
+| RemovedKeywordsFilter                    | `string` |
+| SetFilter                                | `\Memuya\Fab\Enums\Set` |
+| TypeFilter                               | `array<string>` |
+| TypeTextFilter                           | `string` |
+| UniqueIdFilter                           | `string` |
+| UpfBannedFilter                          | `bool` |
 </details>
 
 ```php
+use Memuya\Fab\Utilities\CompareWithOperator;
+use Memuya\Fab\Adapters\TheFabCube\SearchCriteria\Cards\CardsSearchCriteria;
+
 // Get all cards that:
 // - Cost 1 to play.
 // - Pitch for 1.
 // - Have an attack power of 3.
-$cards = $adapter->getCards([
-    'cost' => '1',
-    'pitch' => new \Memuya\Fab\Utilities\CompareWithOperator(Pitch::One),
-    'power' => '3',
-]);
+$cards = $adapter->getCards(
+    new CardsSearchCriteria([
+        'cost' => '1',
+        'pitch' => new CompareWithOperator(Pitch::One),
+        'power' => '3',
+    ]),
+);
 ```
 
 To add custom filters, please see the [Adapter - File](https://github.com/Memuya/fabdb-php-sdk/wiki/Adapter-%E2%80%90-File) wiki page.
