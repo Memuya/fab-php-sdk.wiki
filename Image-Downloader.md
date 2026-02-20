@@ -6,12 +6,13 @@ Create a new instance of the `ImageDownloader` class with the following paramete
 
 ```php
 use Memuya\Fab\Downloader\ImageDownloader;
+use Memuya\Fab\Readers\Json\FileJsonReader;
 use League\Flysystem\Local\LocalFilesystemAdapter;
 use Memuya\Fab\Adapters\TheFabCube\TheFabCubeAdapter;
 use Memuya\Fab\Downloader\Extractors\TheFabCubeExtractor;
 
 $downloader = new ImageDownloader(
-    adapter: new TheFabCubeAdapter('/path/to/card.json'),
+    adapter: new TheFabCubeAdapter(new FileJsonReader('/path/to/card.json')),
     extractor: new TheFabCubeExtractor(),
     filesystem: new Filesystem(new LocalFilesystemAdapter()),
 );
@@ -56,10 +57,10 @@ In this example, we only want to download cards that cost `2` and are from the `
 
 ```php
 use Memuya\Fab\Enums\Set;
-use Memuya\Fab\Adapters\TheFabCube\SearchCriteria\Cards\CardsSearchCriteria;
+use Memuya\Fab\Adapters\TheFabCube\SearchCriteria\Cards\TheFabCubeSearchCriteria;
 
 $downloader->filterBy(
-    new CardsSearchCriteria([
+    new TheFabCubeSearchCriteria([
         'set' => Set::WelcomeToRathe,
         'cost' => 2,
     ])
@@ -70,7 +71,7 @@ If you want to download all images, simply provide no arguments to your `SearchC
 
 ```php
 use Memuya\Fab\Enums\Set;
-use Memuya\Fab\Adapters\TheFabCube\SearchCriteria\Cards\CardsSearchCriteria;
+use Memuya\Fab\Adapters\TheFabCube\SearchCriteria\Cards\TheFabCubeSearchCriteria;
 
-$downloader->filterBy(new CardsSearchCriteria());
+$downloader->filterBy(new TheFabCubeSearchCriteria());
 ```
