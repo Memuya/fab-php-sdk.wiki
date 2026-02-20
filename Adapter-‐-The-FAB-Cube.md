@@ -6,24 +6,25 @@ Here's the link to the raw JSON for English printed cards.
 https://raw.githubusercontent.com/the-fab-cube/flesh-and-blood-cards/refs/heads/develop/json/english/card.json
 ```
 
-To get started, firstly you will need to create a new adapter and point it to the JSON file.
+To get started, firstly you will need to create a new adapter.
 ```php
 use Memuya\Fab\Adapters\TheFabCube\TheFabCubeAdapter;
+use Memuya\Fab\Readers\Json\FileJsonReader;
 
-$adapter = new TheFabCubeAdapter('/path/to/card.json');
+$adapter = new TheFabCubeAdapter(new FileJsonReader('/path/to/card.json'));
 ```
 
-# Card List
-To retrieve a list of cards, you can use the `getCards()` method. This library provides a `SearchCriteria` ready to go if you don't wish to create your own. If you pass no filters to `CardsSearchCriteria`, it will return all cards stored in the JSON file (i.e. no filters applied).
+# Filtering the card data
+To retrieve a list of cards, you can use the `getCards()` method. This library provides a `TheFabCubeSearchCriteria` class ready to go if you don't wish to create your own. If you pass nothing to the constructor of `CardsSearchCriteria`, it will return all cards stored in the JSON file (i.e. no filters applied).
 ```php
 /** @var array<\Memuya\Fab\Adapters\TheFabCube\Entities\Card> $cards */
-$cards = $adapter->getCards(new CardsSearchCriteria());
+$cards = $adapter->getCards(new TheFabCubeSearchCriteria());
 ```
 
 # Filtering
 Filters are used to tell the adapter how we want to filter down the list of cards. Out of the box, a bunch of filters have already been created and registered for you by default.
 
-All filters are under the `\Memuya\Fab\Adapters\TheFabCube\Filters\` namespace and correspond to a property marked as `#[Parameter]` in `\Memuya\Fab\Adapters\TheFabCube\SearchCriteria\Cards\CardsSearchCriteria`.
+All filters are under the `\Memuya\Fab\Adapters\TheFabCube\Filters\` namespace and correspond to a property marked as `#[Filter]` in `\Memuya\Fab\Adapters\TheFabCube\SearchCriteria\Cards\TheFabCubeSearchCriteria`.
 
 <details>
 <summary>Filters List</summary>
@@ -85,10 +86,8 @@ $cards = $adapter->getCards(
 );
 ```
 
-To add custom filters, please see the [Adapter - File](https://github.com/Memuya/fabdb-php-sdk/wiki/Adapter-%E2%80%90-File) wiki page.
-
-You can access the `FileAdapter` object via the getter:
+You can access the `FileJsonReader` object via the getter:
 ```php
-/** @var \Memuya\Fab\Adapters\File\FileAdapter $fileAdapter */
-$fileAdapter = $adapter->getFileAdapter();
+/** @var \Memuya\Fab\Readers\Json\FileJsonReader $fileReader */
+$fileReader = $adapter->getFileReader();
 ```
