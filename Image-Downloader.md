@@ -7,6 +7,7 @@ Create a new instance of the `ImageDownloader` class with the following paramete
 ```php
 use Memuya\Fab\Downloader\ImageDownloader;
 use Memuya\Fab\Readers\Json\FileJsonReader;
+use Memuya\Fab\Adapters\TheFabCube\Entities\Card;
 use League\Flysystem\Local\LocalFilesystemAdapter;
 use Memuya\Fab\Adapters\TheFabCube\TheFabCubeAdapter;
 use Memuya\Fab\Downloader\Extractors\TheFabCubeExtractor;
