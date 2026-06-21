@@ -12,9 +12,9 @@ use Memuya\Fab\Adapters\TheFabCube\TheFabCubeAdapter;
 use Memuya\Fab\Downloader\Extractors\TheFabCubeExtractor;
 
 $downloader = new ImageDownloader(
-    adapter: new TheFabCubeAdapter(new FileJsonReader('/path/to/card.json')),
+    adapter: new TheFabCubeAdapter(new FileJsonReader('/path/to/card.json'))->mapTo(Card::class),
     extractor: new TheFabCubeExtractor(),
-    filesystem: new Filesystem(new LocalFilesystemAdapter()),
+    filesystem: new Filesystem(new LocalFilesystemAdapter('/path/to/images')),
 );
 ```
 
